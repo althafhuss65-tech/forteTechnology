@@ -58,8 +58,8 @@ export async function POST(req: NextRequest) {
       // use fallbacks
     }
 
-    // Send email notification
-    await sendEnquiryEmail({
+    // Send email notification — non-fatal if it fails
+    sendEnquiryEmail({
       name: data.name,
       email: data.email,
       phone: data.phone,
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
       recipientEmail,
       sitePhone,
       siteEmail,
-    });
+    }).catch((e) => console.error("Email send failed:", e));
 
     return NextResponse.json({ success: true });
   } catch (err) {
