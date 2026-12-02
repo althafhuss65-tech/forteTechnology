@@ -1,14 +1,6 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT),
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 function esc(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -25,10 +17,10 @@ export async function sendEnquiryEmail(data: {
   siteEmail?: string;
 }) {
   const footerPhone = data.sitePhone || "+91 7899298718";
-  const footerEmail = data.siteEmail || "info@fortetechnologies.in";
+  const footerEmail = data.siteEmail || "info@fortetechnologies.co";
 
-  await transporter.sendMail({
-    from: process.env.SMTP_FROM,
+  await resend.emails.send({
+    from: "Forte Technologies <info@fortetechnologies.co>",
     to: data.recipientEmail,
     replyTo: data.email,
     subject: `New Enquiry: ${data.subject || "Website Contact Form"} - ${data.name}`,
