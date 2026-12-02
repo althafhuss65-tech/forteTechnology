@@ -132,7 +132,6 @@ const D = {
     eyebrow: "Get in touch",
     heading: "Ready to protect, restore and extend the life of your assets?",
     body: "Tell us about your project and our team will assess your requirements and recommend the right coating system - regardless of the size or complexity of the job.",
-    phone: "+91 78992 98718",
   },
 };
 
@@ -370,10 +369,12 @@ function ContactCTAForm({ data }: { data: unknown }) {
     setF(p => ({ ...p, [k]: e.target.value }));
   return (
     <form onSubmit={e => { e.preventDefault(); save(f); }} className="space-y-4">
+      <div className="bg-blue-50 border border-blue-100 rounded-lg px-4 py-3">
+        <p className="text-sm text-gray-600">Phone numbers are managed in <a href="/admin/settings" className="font-semibold text-[#354B35] hover:underline">Company Details → Phone Number</a>.</p>
+      </div>
       <Field label="Eyebrow"><input className={INP} value={f.eyebrow} onChange={up("eyebrow")} /></Field>
       <Field label="Heading"><textarea className={TA} rows={2} value={f.heading} onChange={up("heading")} /></Field>
       <Field label="Body"><textarea className={TA} rows={3} value={f.body} onChange={up("body")} /></Field>
-      <Field label="Phone"><input className={INP} value={f.phone} onChange={up("phone")} /></Field>
       <SaveBtn saving={saving} saved={saved} />
     </form>
   );

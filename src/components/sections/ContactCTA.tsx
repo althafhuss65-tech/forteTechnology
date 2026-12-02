@@ -1,21 +1,32 @@
 import { ArrowRight, Phone } from "lucide-react";
+import { prisma } from "@/lib/prisma";
 
 interface ContactCTAContent {
   eyebrow?: string;
   heading?: string;
   body?: string;
-  phone?: string;
 }
 
-const D: Required<ContactCTAContent> = {
+const D = {
   eyebrow: "Get in touch",
   heading: "Ready to protect, restore and extend the life of your assets?",
   body: "Tell us about your project and our team will assess your requirements and recommend the right coating system - regardless of the size or complexity of the job.",
-  phone: "+91 78992 98718",
 };
 
-export default function ContactCTA({ content }: { content?: ContactCTAContent }) {
+export default async function ContactCTA({ content }: { content?: ContactCTAContent }) {
   const c = { ...D, ...content };
+
+  let phone = "+91 9946976356";
+  let phone2 = "+91 7899298718";
+  try {
+    const rows = await prisma.siteSetting.findMany({ where: { key: { in: ["phone", "phone2"] } } });
+    for (const r of rows) {
+      if (r.key === "phone"  && r.value) phone  = r.value;
+      if (r.key === "phone2" && r.value) phone2 = r.value;
+    }
+  } catch {
+    // fall through to defaults
+  }
 
   return (
     <section style={{ backgroundColor: "#354B35" }}>
@@ -32,10 +43,16 @@ export default function ContactCTA({ content }: { content?: ContactCTAContent })
                   <span><ArrowRight size={14} strokeWidth={2} /></span>
                 </span>
               </a>
-              <span className="fw-500 align-middle fs-18" style={{ color: "#fff" }}>
-                <Phone size={16} strokeWidth={1.5} style={{ display: "inline", verticalAlign: "middle" }} className="me-10px" />
-                <a href={`tel:${c.phone.replace(/\s/g, "")}`} style={{ color: "#fff", textDecoration: "none" }}>{c.phone}</a>
-              </span>
+              <div className="d-flex flex-column align-items-center align-items-md-start gap-1">
+                <span className="fw-500 align-middle fs-18" style={{ color: "#fff" }}>
+                  <Phone size={16} strokeWidth={1.5} style={{ display: "inline", verticalAlign: "middle" }} className="me-10px" />
+                  <a href={`tel:${phone.replace(/\s/g, "")}`} style={{ color: "#fff", textDecoration: "none" }}>{phone}</a>
+                </span>
+                <span className="fw-500 align-middle fs-18" style={{ color: "#fff" }}>
+                  <Phone size={16} strokeWidth={1.5} style={{ display: "inline", verticalAlign: "middle" }} className="me-10px" />
+                  <a href={`tel:${phone2.replace(/\s/g, "")}`} style={{ color: "#fff", textDecoration: "none" }}>{phone2}</a>
+                </span>
+              </div>
             </div>
           </div>
         </div>
