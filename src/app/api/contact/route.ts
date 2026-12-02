@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Get configured settings, fallback to defaults
-    let recipientEmail = process.env.ADMIN_EMAIL || "info@fortetechnologies.in";
+    let recipientEmail = process.env.ADMIN_EMAIL || "info@fortetechnologies.co";
     let sitePhone: string | undefined;
     let siteEmail: string | undefined;
     try {
