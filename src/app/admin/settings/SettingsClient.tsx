@@ -12,8 +12,9 @@ const SETTING_GROUPS = [
     title: "Contact Information",
     desc: "Contact details displayed on the website and footer.",
     fields: [
-      { key: "phone", label: "Phone Number", type: "text", placeholder: "+91 6364227475" },
-      { key: "email", label: "Contact Email (public)", type: "email", placeholder: "info@fortetechnologies.in" },
+      { key: "phone", label: "Phone Number 1", type: "text", placeholder: "+91 9946976356" },
+      { key: "phone2", label: "Phone Number 2", type: "text", placeholder: "+91 7899298718" },
+      { key: "email", label: "Contact Email (public)", type: "email", placeholder: "info@fortetechnologies.co" },
       { key: "address", label: "Office Address", type: "textarea", placeholder: "No. 618, Mahidhara Fortune City, Attibele, Bangalore – 562107" },
     ],
   },

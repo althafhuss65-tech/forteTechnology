@@ -40,22 +40,24 @@ const D_STEPS = {
 export default async function ContactPage() {
   let heroContent: ContactHeroContent = {};
   let stepsContent: ContactStepsContent = {};
-  let phone = "+91 6364227475";
-  let email = "info@fortetechnologies.in";
+  let phone = "+91 9946976356";
+  let phone2 = "+91 7899298718";
+  let email = "info@fortetechnologies.co";
 
   if (dbReady()) {
     try {
       const [sections, settings] = await Promise.all([
         prisma.pageSection.findMany({ where: { pageSlug: "contact" } }),
-        prisma.siteSetting.findMany({ where: { key: { in: ["phone", "email"] } } }),
+        prisma.siteSetting.findMany({ where: { key: { in: ["phone", "phone2", "email"] } } }),
       ]);
       for (const r of sections) {
         if (r.sectionType === "contact-hero")  heroContent  = r.content as ContactHeroContent;
         if (r.sectionType === "contact-steps") stepsContent = r.content as ContactStepsContent;
       }
       for (const s of settings) {
-        if (s.key === "phone") phone = s.value;
-        if (s.key === "email") email = s.value;
+        if (s.key === "phone")  phone  = s.value;
+        if (s.key === "phone2") phone2 = s.value;
+        if (s.key === "email")  email  = s.value;
       }
     } catch {
       // fall through to static defaults
@@ -63,8 +65,9 @@ export default async function ContactPage() {
   }
 
   const CONTACT_ITEMS = [
-    { Icon: Phone, label: "Call us",       value: phone, href: `tel:${phone.replace(/\s/g, "")}` },
-    { Icon: Mail,  label: "Write to us",   value: email, href: `mailto:${email}` },
+    { Icon: Phone, label: "Call us",       value: phone,  href: `tel:${phone.replace(/\s/g, "")}` },
+    { Icon: Phone, label: "Call us",       value: phone2, href: `tel:${phone2.replace(/\s/g, "")}` },
+    { Icon: Mail,  label: "Write to us",   value: email,  href: `mailto:${email}` },
     { Icon: Clock, label: "Working hours", value: "Mon – Sat, 9 am – 6 pm", href: null },
   ];
 

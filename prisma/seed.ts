@@ -21,10 +21,11 @@ async function main() {
 
   // Default site settings
   const defaults = [
-    { key: "phone", value: "+91 6364227475", label: "Phone Number", type: "text" },
-    { key: "email", value: "info@fortetechnologies.in", label: "Contact Email", type: "email" },
+    { key: "phone", value: "+91 9946976356", label: "Phone Number 1", type: "text" },
+    { key: "phone2", value: "+91 7899298718", label: "Phone Number 2", type: "text" },
+    { key: "email", value: "info@fortetechnologies.co", label: "Contact Email", type: "email" },
     { key: "address", value: "No. 618, Mahidhara Fortune City, Attibele, Bangalore – 562107", label: "Address", type: "textarea" },
-    { key: "enquiry_email", value: "info@fortetechnologies.in", label: "Enquiry Recipient Email", type: "email" },
+    { key: "enquiry_email", value: "info@fortetechnologies.co", label: "Enquiry Recipient Email", type: "email" },
     { key: "site_tagline", value: "Protective & Industrial Coating Specialists", label: "Site Tagline", type: "text" },
     { key: "footer_copyright", value: `© ${new Date().getFullYear()} Forte Technologies. All rights reserved.`, label: "Footer Copyright", type: "text" },
   ];

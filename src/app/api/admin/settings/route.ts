@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const ALLOWED_KEYS = new Set([
-  "phone", "email", "address", "enquiry_email",
+  "phone", "phone2", "email", "address", "enquiry_email",
   "facebook", "linkedin", "instagram", "twitter", "youtube",
   "site_tagline", "footer_copyright",
 ]);

@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
 
 const D = {
-  phone:         "+91 78992 98718",
-  email:         "info@fortetechnologies.in",
+  phone:         "+91 9946976356",
+  phone2:        "+91 7899298718",
+  email:         "info@fortetechnologies.co",
   facebook:      "https://www.facebook.com/people/Forte-Technologies/100067198332123/",
   linkedin:      "https://www.linkedin.com/company/forte-technologiesin/",
   instagram:     "https://www.instagram.com/technologiesforte",
@@ -32,7 +33,8 @@ export default async function Footer() {
           <div className="col-lg-3 col-md-4 col-sm-6 last-paragraph-no-margin text-center text-sm-end z-index-1">
             <span className="fs-20 fw-500 text-dark-gray d-block mb-5px">How can we help?</span>
             <a href={`mailto:${s.email}`}>{s.email}</a><br />
-            <a href={`tel:${s.phone.replace(/\s/g, "")}`}>{s.phone}</a>
+            <a href={`tel:${s.phone.replace(/\s/g, "")}`}>{s.phone}</a><br />
+            {s.phone2 && <a href={`tel:${s.phone2.replace(/\s/g, "")}`}>{s.phone2}</a>}
           </div>
         </div>
         <div className="row align-items-center justify-content-center mt-20px mb-10px md-mb-20px">

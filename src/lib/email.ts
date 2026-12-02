@@ -14,7 +14,7 @@ export async function sendEnquiryEmail(data: {
   sitePhone?: string;
   siteEmail?: string;
 }) {
-  const footerPhone = data.sitePhone || "+91 7899298718";
+  const footerPhone = data.sitePhone || "+91 9946976356 / +91 7899298718";
   const footerEmail = data.siteEmail || "info@fortetechnologies.co";
 
   const resend = new Resend(process.env.RESEND_API_KEY);
