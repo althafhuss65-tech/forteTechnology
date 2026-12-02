@@ -1,7 +1,5 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 function esc(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -19,6 +17,7 @@ export async function sendEnquiryEmail(data: {
   const footerPhone = data.sitePhone || "+91 7899298718";
   const footerEmail = data.siteEmail || "info@fortetechnologies.co";
 
+  const resend = new Resend(process.env.RESEND_API_KEY);
   await resend.emails.send({
     from: "Forte Technologies <info@fortetechnologies.co>",
     to: data.recipientEmail,
