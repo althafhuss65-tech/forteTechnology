@@ -59,18 +59,25 @@ export async function POST(req: NextRequest) {
     }
 
     // Send email notification — non-fatal if it fails
-    sendEnquiryEmail({
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      subject: data.subject,
-      message: data.message,
-      recipientEmail,
-      sitePhone,
-      siteEmail,
-    }).catch((e) => console.error("Email send failed:", e));
+    let _emailDebug: string;
+    try {
+      await sendEnquiryEmail({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        subject: data.subject,
+        message: data.message,
+        recipientEmail,
+        sitePhone,
+        siteEmail,
+      });
+      _emailDebug = `sent to ${recipientEmail}`;
+    } catch (e) {
+      _emailDebug = `failed: ${e instanceof Error ? e.message : String(e)}`;
+      console.error("Email send failed:", e);
+    }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, _emailDebug });
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid input" }, { status: 400 });
