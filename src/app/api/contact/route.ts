@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     const recentCount = await prisma.enquiry.count({
       where: { ipAddress: ip, createdAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } },
     });
-    if (recentCount >= 5) {
+    if (recentCount >= 10) {
       return NextResponse.json({ error: "Too many submissions. Please try again later." }, { status: 429 });
     }
 
