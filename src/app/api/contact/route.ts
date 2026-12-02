@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     const recentCount = await prisma.enquiry.count({
       where: { ipAddress: ip, createdAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } },
     });
-    if (recentCount >= 50) {
+    if (recentCount >= 5) {
       return NextResponse.json({ error: "Too many submissions. Please try again later." }, { status: 429 });
     }
 
@@ -59,25 +59,18 @@ export async function POST(req: NextRequest) {
     }
 
     // Send email notification — non-fatal if it fails
-    let _emailDebug: string;
-    try {
-      await sendEnquiryEmail({
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        subject: data.subject,
-        message: data.message,
-        recipientEmail,
-        sitePhone,
-        siteEmail,
-      });
-      _emailDebug = `sent to ${recipientEmail}`;
-    } catch (e) {
-      _emailDebug = `failed: ${e instanceof Error ? e.message : String(e)}`;
-      console.error("Email send failed:", e);
-    }
+    sendEnquiryEmail({
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      subject: data.subject,
+      message: data.message,
+      recipientEmail,
+      sitePhone,
+      siteEmail,
+    }).catch((e) => console.error("Email send failed:", e));
 
-    return NextResponse.json({ success: true, _emailDebug });
+    return NextResponse.json({ success: true });
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid input" }, { status: 400 });
