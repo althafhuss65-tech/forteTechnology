@@ -1,108 +1,57 @@
-export default function ComingSoon() {
+export const dynamic = "force-dynamic";
+import type { Metadata } from "next";
+import { prisma } from "@/lib/prisma";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await prisma.page.findUnique({ where: { slug: "home" } }).catch(() => null);
+  return {
+    title: page?.metaTitle || "Forte Technologies — Protective & Industrial Coating Specialists",
+    description: page?.metaDesc || "Forte Technologies provides protective coatings, anticorrosive coatings, industrial floor coatings and refurbishment services across South India.",
+  };
+}
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import Hero from "@/components/sections/Hero";
+import FeaturesStrip from "@/components/sections/FeaturesStrip";
+import AboutSection from "@/components/sections/AboutSection";
+import ServicesOverview from "@/components/sections/ServicesOverview";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import CoatingSystemApproach from "@/components/sections/CoatingSystemApproach";
+import ProcessBand from "@/components/sections/ProcessBand";
+import FeaturedProjects from "@/components/sections/FeaturedProjects";
+import ContactCTA from "@/components/sections/ContactCTA";
+
+const dbReady = () => {
+  const url = process.env.DATABASE_URL ?? "";
+  return url.length > 0 && !url.includes("username") && !url.includes("xxx");
+};
+
+export default async function HomePage() {
+  let sc: Record<string, unknown> = {};
+  if (dbReady()) {
+    try {
+      const rows = await prisma.pageSection.findMany({ where: { pageSlug: "home" } });
+      for (const r of rows) sc[r.sectionType] = r.content;
+    } catch {
+      // fall through to static defaults in each component
+    }
+  }
+
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#1A1A2E",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "2rem",
-        fontFamily: "'Inter', 'Helvetica Neue', sans-serif",
-      }}
-    >
-      <div style={{ textAlign: "center", maxWidth: "560px" }}>
-        {/* Logo mark */}
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "64px",
-            height: "64px",
-            background: "#354B35",
-            borderRadius: "12px",
-            marginBottom: "2rem",
-          }}
-        >
-          <span style={{ color: "#fff", fontWeight: 800, fontSize: "1.5rem", letterSpacing: "-0.02em" }}>
-            F
-          </span>
-        </div>
-
-        <h1
-          style={{
-            color: "#F8F9FA",
-            fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
-            fontWeight: 700,
-            letterSpacing: "-0.02em",
-            margin: "0 0 0.5rem",
-          }}
-        >
-          Forte Technologies
-        </h1>
-
-        <p
-          style={{
-            color: "#6B7280",
-            fontSize: "0.9rem",
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            margin: "0 0 2.5rem",
-          }}
-        >
-          Protective &amp; Industrial Coatings
-        </p>
-
-        <div
-          style={{
-            width: "40px",
-            height: "2px",
-            background: "#354B35",
-            margin: "0 auto 2.5rem",
-          }}
-        />
-
-        <p
-          style={{
-            color: "#9CA3AF",
-            fontSize: "1.05rem",
-            lineHeight: 1.7,
-            margin: "0 0 2.5rem",
-          }}
-        >
-          Our new website is on its way. In the meantime, reach us directly for your coating requirements.
-        </p>
-
-        <a
-          href="mailto:info@fortetechnologies.in"
-          style={{
-            display: "inline-block",
-            background: "#354B35",
-            color: "#fff",
-            padding: "0.75rem 1.75rem",
-            borderRadius: "8px",
-            textDecoration: "none",
-            fontSize: "0.95rem",
-            fontWeight: 500,
-            letterSpacing: "0.01em",
-          }}
-        >
-          info@fortetechnologies.in
-        </a>
-      </div>
-
-      <p
-        style={{
-          position: "absolute",
-          bottom: "1.5rem",
-          color: "#374151",
-          fontSize: "0.8rem",
-        }}
-      >
-        Bangalore, India
-      </p>
-    </div>
+    <>
+      <Header />
+      <main>
+        <Hero               content={sc["hero"] as never} />
+        <FeaturesStrip      content={sc["features-strip"] as never} />
+        <AboutSection       content={sc["about"] as never} />
+        <ServicesOverview   content={sc["services-overview"] as never} />
+        <WhyChooseUs        content={sc["why-choose-us"] as never} />
+        <CoatingSystemApproach content={sc["coating-approach"] as never} />
+        <ProcessBand        content={sc["process"] as never} />
+        <FeaturedProjects />
+        <ContactCTA         content={sc["contact-cta"] as never} />
+      </main>
+      <Footer />
+    </>
   );
 }
